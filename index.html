@@ -5,6 +5,40 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OrbisHost</title>
 <link rel="icon" href="./assets/orbis.svg" type="image/svg+xml">
+<script>
+  // Force HTTP for all loopback (127.0.0.1 / localhost) requests even when the host is loaded over HTTPS
+  (function () {
+    function forceLoopbackHttp(url) {
+      if (typeof url === 'string' && /^https:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(url)) {
+        return url.replace(/^https:/i, 'http:');
+      }
+      return url;
+    }
+
+    var origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      if (typeof url === 'string') {
+        arguments[1] = forceLoopbackHttp(url);
+      }
+      return origOpen.apply(this, arguments);
+    };
+
+    if (window.fetch) {
+      var origFetch = window.fetch;
+      window.fetch = function (input, init) {
+        if (typeof input === 'string') {
+          input = forceLoopbackHttp(input);
+        } else if (input && typeof input.url === 'string') {
+          var fixedUrl = forceLoopbackHttp(input.url);
+          if (fixedUrl !== input.url) {
+            input = new Request(fixedUrl, input);
+          }
+        }
+        return origFetch.call(this, input, init);
+      };
+    }
+  })();
+</script>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -156,13 +190,13 @@
 
 <pre id="console"></pre>
 
-<script src="./includes/js/storage.js?v=2"></script>
-<script src="./includes/js/testMode.js?v=2"></script>
-<script src="./includes/js/firmware.js?v=2"></script>
-<script src="./includes/js/utilities.js?v=2"></script>
-<script src="./includes/js/deliverPayload.js?v=2"></script>
-<script src="./orbishost.js?v=2"></script>
-<script src="./payload-loader.js?v=2"></script>
+<script src="./includes/js/storage.js?v=3"></script>
+<script src="./includes/js/testMode.js?v=3"></script>
+<script src="./includes/js/firmware.js?v=3"></script>
+<script src="./includes/js/utilities.js?v=3"></script>
+<script src="./includes/js/deliverPayload.js?v=3"></script>
+<script src="./orbishost.js?v=3"></script>
+<script src="./payload-loader.js?v=3"></script>
 <script>
   document.getElementById('clock').textContent = new Date().toString();
   document.getElementById('uastr').textContent = navigator.userAgent;
