@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbisHost</title>
+<link rel="icon" href="./assets/orbis.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 12px;
+  }
+  .topinfo {
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .topinfo h1 {
+    margin: 6px 0 8px;
+  }
+  fieldset {
+    display: inline-block;
+    vertical-align: top;
+    margin: 0 8px 10px 0;
+    padding: 8px 12px;
+  }
+  .cards {
+    margin-top: 4px;
+  }
+  .card {
+    padding: 3px 6px;
+    margin-bottom: 4px;
+    border: 1px solid #888;
+    cursor: pointer;
+  }
+  .card.sel {
+    border: 2px solid #000;
+    font-weight: bold;
+  }
+  .card.sel .nm::before {
+    content: "> ";
+  }
+  .card.dis {
+    color: #888;
+    cursor: default;
+  }
+  .card .fn {
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: normal;
+  }
+  .card .nt {
+    font-size: 12px;
+    font-weight: normal;
+  }
+  .card.dis .nt {
+    color: #b00;
+  }
+  .models button.sel {
+    font-weight: bold;
+  }
+  .chaininfo, .note, #runstatus {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  #runstatus.bad { color: #b00; }
+  #runstatus.ok { color: #060; }
+
+  /* Payload Loader box: bottom of the page; overlay card in running mode */
+  #payloadloader { margin-top: 10px; max-width: 620px; }
+  #payloadloader select { max-width: 100%; }
+  #binprobe, #binstatus { margin-top: 6px; font-size: 13px; min-height: 16px; }
+  #binstatus.bad { color: #b00; }
+  #binstatus.ok { color: #060; }
+  body.running #payloadloader {
+    position: fixed; right: 10px; bottom: 10px; z-index: 9999;
+    background: #15181d; color: #e6e6e6; border-color: #555;
+    max-width: 400px; box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+  }
+  body.running #payloadloader select,
+  body.running #payloadloader button {
+    background: #22262c; color: #eee; border: 1px solid #555;
+  }
+
+  /* Full-screen readable log when Jailbreak is clicked */
+  #console {
+    display: none;
+    margin: 0;
+    padding: 16px 20px;
+    background: #0c0c0c;
+    color: #e6e6e6;
+    font: 15px/1.6 Consolas, "Courier New", monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-y: auto;
+  }
+  body.running {
+    margin: 0;
+    background: #0c0c0c;
+  }
+  body.running #setup {
+    display: none;
+  }
+  body.running #console {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }
+</style>
+</head>
+<body>
+
+<div id="setup">
+  <div class="topinfo">
+    <h1>OrbisHost</h1>
+    <div id="clock"></div>
+    <div id="uastr"></div>
+    <div id="fwstatus">Detecting console...</div>
+  </div>
+  <hr>
+
+  <div>
+    <fieldset>
+      <legend>Firmware</legend>
+      <select id="fwselect"></select>
+      <div class="chaininfo" id="chaininfo"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payload</legend>
+      <div class="cards" id="hencards"></div>
+    </fieldset>
+
+    <fieldset id="modelpanel" style="display:none">
+      <legend>Console Model (14.04 DMEM)</legend>
+      <div class="models" id="modelbtns">
+        <button type="button" data-model="fat">Fat</button>
+        <button type="button" data-model="slim">Slim</button>
+        <button type="button" data-model="pro">Pro</button>
+      </div>
+      <div class="note">Pro prompts before releasing DMEM. Fat/Slim skip it.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Execute</legend>
+      <button id="runbtn" disabled>Jailbreak</button>
+      <div class="note">One jailbreak attempt per cold boot.</div>
+      <div id="runstatus"></div>
+    </fieldset>
+  </div>
+</div>
+
+<pre id="console"></pre>
+
+<fieldset id="payloadloader">
+  <legend>Payload Loader</legend>
+  <div class="note" id="binprobe">GoldHEN binloader (127.0.0.1:9090): checking...</div>
+  <select id="binselect"></select>
+  <div style="margin-top:6px">
+    <button type="button" id="binrunbtn" disabled>Run Selected Payload</button>
+  </div>
+  <div id="binstatus"></div>
+</fieldset>
+
+<script src="./includes/js/storage.js"></script>
+<script src="./includes/js/testMode.js"></script>
+<script src="./includes/js/firmware.js"></script>
+<script src="./includes/js/utilities.js"></script>
+<script src="./includes/js/deliverPayload.js"></script>
+<script src="./orbishost.js"></script>
+<script src="./payload-loader.js"></script>
+<script>
+  document.getElementById('clock').textContent = new Date().toString();
+  document.getElementById('uastr').textContent = navigator.userAgent;
+
+  var warned1404 = false;
+  function warnIf1404(val) {
+    if (!warned1404 && val && String(val).indexOf('14.04') !== -1) {
+      warned1404 = true;
+      alert('WARNING: Firmware 14.04 detected.\n\nThe 14.04 WebKit/kernel exploit chain is currently unstable and may cause a kernel panic (shut down) or fail on the first attempt.\n\nIf it fails or crashes, fully power-cycle the PS4 before trying again.');
+    }
+  }
+
+  var fwSelect = document.getElementById('fwselect');
+  var fwStatus = document.getElementById('fwstatus');
+  warnIf1404(navigator.userAgent);
+  warnIf1404(fwSelect.value);
+  warnIf1404(fwStatus.textContent);
+
+  fwSelect.addEventListener('change', function () {
+    warnIf1404(this.value);
+  });
+
+  var logEl = document.getElementById('console');
+
+  document.getElementById('runbtn').addEventListener('click', function () {
+    document.body.classList.add('running');
+    logEl.scrollTop = logEl.scrollHeight;
+  });
+
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      logEl.scrollTop = logEl.scrollHeight;
+      window.scrollTo(0, document.body.scrollHeight);
+    }).observe(logEl, { childList: true, characterData: true, subtree: true });
+
+    new MutationObserver(function () {
+      warnIf1404(fwStatus.textContent);
+      warnIf1404(fwSelect.value);
+    }).observe(fwStatus, { childList: true, characterData: true, subtree: true });
+  }
+</script>
+</body>
+</html>
