@@ -67,7 +67,7 @@
   #runstatus.ok { color: #060; }
 
   /* Payload Loader box: bottom of the page; hidden in running mode */
-  #payloadloader { margin-top: 10px; max-width: 620px; }
+  #payloadloader { margin-top: 10px; max-width: 620px; display: inline-block !important; }
   #payloadloader select { max-width: 100%; }
   #binprobe, #binstatus { margin-top: 6px; font-size: 13px; min-height: 16px; }
   #binstatus.bad { color: #b00; }
@@ -202,6 +202,14 @@
       warnIf1404(fwStatus.textContent);
       warnIf1404(fwSelect.value);
     }).observe(fwStatus, { childList: true, characterData: true, subtree: true });
+
+    // Prevent payload-loader.js from hiding #payloadloader on HTTPS (GitHub Pages)
+    var plEl = document.getElementById('payloadloader');
+    new MutationObserver(function () {
+      if (!document.body.classList.contains('running') && plEl.style.display === 'none') {
+        plEl.style.display = 'inline-block';
+      }
+    }).observe(plEl, { attributes: true, attributeFilter: ['style', 'hidden', 'class'] });
   }
 </script>
 </body>
