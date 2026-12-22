@@ -1,0 +1,110 @@
+[
+ {
+  "path": "db-rebuilder-v0.2.bin",
+  "size": 653884
+ },
+ {
+  "path": "elfldr.bin",
+  "size": 440168
+ },
+ {
+  "path": "elfldr.elf",
+  "size": 437744
+ },
+ {
+  "path": "fan-thresholds/ps4-fan-threshold60.bin",
+  "size": 9024
+ },
+ {
+  "path": "fan-thresholds/ps4-fan-threshold70.bin",
+  "size": 9024
+ },
+ {
+  "path": "fan-thresholds/ps4-fan-threshold80.bin",
+  "size": 9024
+ },
+ {
+  "path": "fan-thresholds/ps4-fan-threshold85.bin",
+  "size": 9024
+ },
+ {
+  "path": "np-fake-signin-ps4.elf",
+  "size": 118272
+ },
+ {
+  "path": "ps4-app-dumper.bin",
+  "size": 26656
+ },
+ {
+  "path": "ps4-app2usb.bin",
+  "size": 25988
+ },
+ {
+  "path": "ps4-backup.bin",
+  "size": 15580
+ },
+ {
+  "path": "ps4-disable-aslr.bin",
+  "size": 10876
+ },
+ {
+  "path": "ps4-disable-updates.bin",
+  "size": 8796
+ },
+ {
+  "path": "ps4-enable-updates.bin",
+  "size": 8764
+ },
+ {
+  "path": "ps4-exit-idu.bin",
+  "size": 10828
+ },
+ {
+  "path": "ps4-ftp.bin",
+  "size": 28828
+ },
+ {
+  "path": "ps4-history-blocker.bin",
+  "size": 11036
+ },
+ {
+  "path": "ps4-kernel-dumper.bin",
+  "size": 19252
+ },
+ {
+  "path": "ps4-module-dumper.bin",
+  "size": 18532
+ },
+ {
+  "path": "ps4-permanent-uart.bin",
+  "size": 10700
+ },
+ {
+  "path": "ps4-pup-decrypt.bin",
+  "size": 27100
+ },
+ {
+  "path": "ps4-restore.bin",
+  "size": 11228
+ },
+ {
+  "path": "ps4-rif-renamer.bin",
+  "size": 9532
+ },
+ {
+  "path": "ps4-southbridge-detector.bin",
+  "size": 9212
+ },
+ {
+  "path": "ps4-websrv.bin",
+  "size": 30508
+ },
+ {
+  "path": "ps4debug-ng_v1.3.4.bin",
+  "size": 3178344
+ },
+ {
+  "path": "WebRTE.bin",
+  "size": 72520
+ }
+]

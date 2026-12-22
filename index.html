@@ -162,13 +162,16 @@
   <div id="binstatus"></div>
 </fieldset>
 
-<script src="./includes/js/storage.js"></script>
-<script src="./includes/js/testMode.js"></script>
-<script src="./includes/js/firmware.js"></script>
-<script src="./includes/js/utilities.js"></script>
-<script src="./includes/js/deliverPayload.js"></script>
-<script src="./orbishost.js"></script>
-<script src="./payload-loader.js"></script>
+<!-- ?v= cache stamps: BUMP (search & replace 20261222) whenever anything
+     under includes/js/, orbishost.js or payload-loader.js changes --
+     GitHub Pages holds plain files up to ~10 minutes otherwise. -->
+<script src="./includes/js/storage.js?v=20261222"></script>
+<script src="./includes/js/testMode.js?v=20261222"></script>
+<script src="./includes/js/firmware.js?v=20261222"></script>
+<script src="./includes/js/utilities.js?v=20261222"></script>
+<script src="./includes/js/deliverPayload.js?v=20261222"></script>
+<script src="./orbishost.js?v=20261222"></script>
+<script src="./payload-loader.js?v=20261222"></script>
 <script>
   document.getElementById('clock').textContent = new Date().toString();
   document.getElementById('uastr').textContent = navigator.userAgent;

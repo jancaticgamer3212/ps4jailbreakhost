@@ -163,7 +163,9 @@
   function loadBins() {
     setStatus("listing includes/payloads/Bins ...");
     var x = new XMLHttpRequest();
-    x.open("GET", "./bins.json", true);
+    // Cache-busted: always a fresh listing on Pages (static file) AND on
+    // host.py (which serves the live folder regardless of the query).
+    x.open("GET", "./bins.json?t=" + Date.now(), true);
     x.onload = function () {
       if (x.status !== 200) {
         setStatus("/bins.json returned " + x.status +

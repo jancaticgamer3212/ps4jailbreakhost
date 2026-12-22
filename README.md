@@ -14,6 +14,24 @@ python host.py
 Open the printed PS4 URL in the PS4 browser. That's it — no PC-side steps
 after that (the PC just serves files and collects the `[PS4]` log feed).
 
+## GitHub Pages version
+
+**https://jancaticgamer3212.github.io/ps4jailbreakhost/**
+
+Everything is static except the two things `host.py` adds — both have
+Pages-safe fallbacks:
+
+- **`/bins.json`** — committed as a static file. `make_bins.py` regenerates
+  it: run `python make_bins.py` after adding/removing payloads, then commit.
+  The dropdown fetches it with a cache-buster, so it's always fresh.
+- **`/t` log feed** — does not exist on Pages. The chain logs to the
+  in-page console instead (fully functional; just no PC-side feed).
+
+`index.html` carries `?v=20261222` cache stamps on the JS — **bump the
+stamp** (search & replace `20261222`) whenever those files change. Pages
+also holds plain files up to ~10 minutes; appending `?x=1` to the URL
+forces a fresh index immediately.
+
 ## The flow
 
 1. **Firmware** — dropdown of real firmware versions (4.50 → 14.04), or
